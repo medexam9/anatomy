@@ -1,0 +1,88 @@
+body { 
+    font-family: 'Cairo', sans-serif; 
+}
+
+/* التمرير المخصص (Scrollbar) */
+.custom-scrollbar::-webkit-scrollbar { width: 8px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* تنسيقات Placeholder الذكية (انقر هنا للكتابة) */
+[contenteditable]:empty:not(:focus):before {
+    content: attr(data-placeholder);
+    color: #94a3b8;
+    pointer-events: none;
+    display: inline-block;
+    font-weight: normal;
+    font-size: 0.9em;
+    opacity: 0.7;
+}
+
+/* تنسيقات الورقة (الطباعة والتصدير) */
+.print-area { 
+    background: white; 
+    width: 210mm; 
+    min-height: 297mm; 
+    margin: 0 auto 2.5rem auto; 
+    padding: 25mm 20mm; 
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05); 
+    position: relative; 
+    border-radius: 12px; 
+}
+
+/* حالة التصدير (تخفي أي أزرار أو حدود تحرير عند الحفظ كصورة) */
+.exporting { border: none !important; box-shadow: none !important; border-radius: 0 !important;}
+.exporting .no-print { display: none !important; }
+
+.page-header { 
+    display: flex; justify-content: space-between; 
+    border-bottom: 2px solid #2563eb; 
+    padding-bottom: 12px; margin-bottom: 30px; 
+    font-weight: 800; color: #1e3a8a; font-size: 1.1rem;
+}
+
+@media print {
+    body { background: white; padding: 0; margin: 0; }
+    #sidebar, header, .no-print { display: none !important; }
+    .print-area { margin: 0; box-shadow: none; width: 100%; border-radius: 0; page-break-after: always; padding: 10mm; }
+    #editor-page, main, #main-container { height: auto; overflow: visible; display: block; }
+}
+
+/* البطاقات الملونة الأساسية */
+.card-1 { background: #fee2e2; border-right: 5px solid #ef4444; } 
+.card-2 { background: #e0e7ff; border-right: 5px solid #4f46e5; } 
+.card-3 { background: #dcfce7; border-right: 5px solid #22c55e; } 
+.card-4 { background: #fef3c7; border-right: 5px solid #f59e0b; } 
+
+/* البطاقات الجديدة الاحترافية */
+.alert-info { background: #eff6ff; border: 1px solid #bfdbfe; border-right: 6px solid #3b82f6; }
+.alert-warning { background: #fffbeb; border: 1px solid #fde68a; border-right: 6px solid #f59e0b; }
+.def-card { background: white; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+.def-term { background: #0f172a; color: white; padding: 10px 15px; border-radius: 0 8px 8px 0; text-align: center; font-weight: bold; width: 120px; flex-shrink: 0;}
+
+/* خرائط المفاهيم والأسهم */
+.map-container { display: flex; padding: 3rem 1rem; position: relative; gap: 4rem; align-items: center; justify-content: center; width: 100%; z-index: 1;}
+.node-main { background: #1e3a8a; color: white; padding: 15px 30px; border-radius: 12px; font-weight: 800; z-index: 10; text-align: center; box-shadow: 0 10px 15px -3px rgba(30, 58, 138, 0.3); position: relative;}
+.node-sub { background: white; border: 2px solid #cbd5e1; color: #334155; padding: 12px 24px; border-radius: 12px; text-align: center; z-index: 10; position: relative; font-weight: 600; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); transition: 0.3s;}
+.node-sub:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+
+/* الهيكلية العمودية للخرائط */
+.map-vertical { flex-direction: column; gap: 3rem; }
+.map-vertical .branches { display: flex; gap: 2rem; width: 100%; justify-content: center; position: relative; flex-wrap: wrap; }
+
+/* الهيكلية الأفقية الجانبية */
+.map-lateral { flex-direction: row; justify-content: flex-start; padding-right: 2rem; }
+.map-lateral .branches { display: flex; flex-direction: column; gap: 1.5rem; position: relative; }
+
+/* الخريطة الدائرية */
+.circular-map { position: relative; width: 400px; height: 400px; margin: 0 auto; }
+.circle-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 120px; height: 120px; background: #0f172a; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: 1.1rem; z-index: 10; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.4);}
+.circle-node { position: absolute; width: 100px; height: 100px; background: white; border: 3px solid #e2e8f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.9rem; font-weight: 700; z-index: 10; transform: translate(-50%, -50%); color: #334155; box-shadow: 0 4px 10px rgba(0,0,0,0.08);}
+
+/* التجاوب */
+@media (max-width: 768px) {
+    #sidebar { position: fixed; right: -100%; transition: 0.4s right cubic-bezier(0.4, 0, 0.2, 1); height: 100vh; }
+    #sidebar.open { right: 0; }
+    .print-area { width: 100%; min-height: auto; padding: 15px; border-radius: 0; margin-bottom: 1rem; }
+}
